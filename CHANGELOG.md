@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Bound required CI jobs explicitly: `build` has a 15-minute timeout and `test-action` has a 10-minute timeout. Preserve both checks, existing runners, triggers and permissions; the worst-case expanded PR job ceiling is 25 runner-minutes.
+- CI still runs the required `build` and `test-action` checks on pull requests targeting `main` and on pushes to `main`, with the same runners and permissions. The jobs have timeouts of 15 and 10 minutes, respectively, for a combined ceiling of 25 runner-minutes per PR run. These ceilings do not indicate typical runtimes or cap costs. This CI-only maintenance change does not publish a new Action version.
 
 ## [1.7.0] - 2026-09-30
 
